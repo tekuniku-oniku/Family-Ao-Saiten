@@ -3,8 +3,41 @@
 <style>
 :root{font-family:-apple-system,BlinkMacSystemFont,'Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic',sans-serif; color:#1c302e;background:#f3f7f5;font-synthesis:none;--green:#126e62;--border:#dbe6e2;--light:#eef7f4;--muted:#61746e}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0}button,input{font:inherit}button{cursor:pointer;touch-action:manipulation}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #5ca9db;outline-offset:2px}.app{max-width:1200px;margin:0 auto;padding:20px clamp(12px,3vw,38px) 70px}.head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0 18px}.head small{display:block;color:var(--green);font-size:12px;font-weight:800;letter-spacing:.12em}.head h1{margin:4px 0 0;line-height:1.18;font-size:clamp(21px,2.7vw,30px);letter-spacing:-.03em}.head .head-right{color:var(--muted);font-size:12px;text-align:right}.switch{display:grid;gap:8px;background:#e9f0ed;padding:6px;border-radius:15px;grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:14px}.switch button{border:0;min-height:51px;border-radius:10px;background:transparent;color:#47655d;font-weight:750;font-size:clamp(13px,2vw,16px);padding:10px}.switch button[aria-selected=true]{background:white;color:#0b5d53;box-shadow:0 2px 9px #173f301c}.switch button span{display:block;font-size:11px;font-weight:500;opacity:.8;margin-top:2px}.topnav{display:flex;border-bottom:1px solid #cbdcd5;gap:12px;margin:8px 0 21px}.topnav button{border:0;background:none;color:#697b75;padding:13px 17px 15px;font-size:16px;font-weight:750;border-bottom:3px solid transparent}.topnav button[aria-selected=true]{border-color:var(--green);color:var(--green)}.card{background:white;border:1px solid var(--border);border-radius:17px;padding:clamp(16px,2.5vw,24px);margin:0 0 16px;box-shadow:0 8px 25px #132d2408}.toolbar{display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap}.eyebrow{font-size:12px;font-weight:800;color:var(--green);letter-spacing:.08em;margin-bottom:5px}.title{font-size:clamp(19px,2.4vw,24px);margin:0 0 6px}.description{font-size:13px;line-height:1.7;color:var(--muted);margin:0}.subjects{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:18px 0}.subjects.three{grid-template-columns:repeat(3,minmax(0,1fr))}.subjects button{border:1px solid #cbded5;background:white;border-radius:12px;padding:12px 7px;min-height:62px;color:#395b53;font-weight:800;font-size:clamp(11px,1.55vw,15px)}.subjects button[aria-selected=true]{background:#d7f0e5;border:2px solid var(--green);color:#07574d;padding:11px 6px}.subjects button small{display:block;font-size:11px;font-weight:500;margin-top:3px}.compact-status{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.progressbar{height:9px;background:#e2ede8;border-radius:99px;overflow:hidden;margin-top:12px}.progressbar div{background:#27897a;height:100%;transition:width .2s}.progresspill{color:var(--green);background:var(--light);font-weight:800;border-radius:50px;padding:8px 12px;font-size:13px}.rules{font-size:12px;color:#5c6e67;line-height:1.75}.rules strong{color:#3f574c}.answer-grid{display:grid;grid-template-columns:1fr;gap:10px}.answer-item{background:#fff;border:1px solid #d7e5de;border-radius:13px;padding:11px 13px 13px;min-width:0}.answer-item.answered{border-color:#a3cfc2;background:#fbfefc}.item-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}.item-top strong{font-size:15px}.item-top small{font-size:12px;color:var(--muted)}.erase{border:1px solid #cedcd6;border-radius:7px;background:#f6f9f7;color:#526c63;min-height:28px;padding:3px 9px;font-size:12px}.choices{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px}.choices button{min-width:0;min-height:43px;border:1px solid #cfded6;background:#f4f8f6;color:#34594e;border-radius:8px;font-weight:800;font-size:17px;padding:0}.choices button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:white}.grouphead{display:flex;justify-content:space-between;align-items:baseline;margin:23px 2px 11px;gap:12px}.grouphead h3{font-size:17px;margin:0}.grouphead small{color:var(--muted);font-size:12px}.grouphead:first-child{margin-top:8px}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}.button{border:0;background:var(--green);color:white;padding:12px 19px;border-radius:11px;font-weight:800;min-height:48px}.button.outline{background:white;color:#215c52;border:1px solid #c1d7cf}.button.danger{background:#fff6f5;border:1px solid #ebc9c4;color:#9e3b31}.button:disabled{opacity:.4;cursor:default}.score-big{font-variant-numeric:tabular-nums;font-size:clamp(44px,6vw,72px);font-weight:850;letter-spacing:-.05em;line-height:1.2}.score-big span{font-size:21px;color:var(--muted);font-weight:600;letter-spacing:0}.summary-head{background:linear-gradient(110deg,#0d5c51,#147d70);color:#fff;border:0}.summary-head .description,.summary-head .score-big span{color:#d6eae1}.results-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.result{border:1px solid #dae7e0;border-radius:14px;background:white;padding:18px;min-width:0}.result small{font-size:12px;color:var(--muted)}.result strong{font-size:clamp(25px,3.1vw,37px);font-variant-numeric:tabular-nums}.result .result-name{font-weight:800;font-size:14px;margin-bottom:7px}.result .result-bottom{font-size:12px;color:var(--muted);margin-top:7px}.result .progressbar{margin:11px 0}.minor{font-size:13px;color:var(--muted)}.section-score{display:flex;justify-content:space-between;border-bottom:1px solid #e7efeb;padding:11px 0;font-size:14px}.section-score:last-child{border-bottom:0}.section-score strong{font-variant-numeric:tabular-nums}.miss{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}.miss span{background:#f7ebe8;color:#9d4d42;border-radius:7px;padding:5px 9px;font-size:12px;font-weight:700}.miss span.blank{background:#eef1f0;color:#708078}.notice{padding:14px 16px;background:#fffbf1;border:1px solid #ecdfc0;color:#6e5c39;border-radius:12px;font-size:12px;line-height:1.75}.note-links a{color:#116b61;margin-right:18px;font-size:13px;font-weight:700;line-height:2}.hidden{display:none!important}.foot{font-size:12px;color:#83908a;text-align:center;margin:28px 0}#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);border-radius:50px;padding:11px 17px;color:#fff;background:#203e37;box-shadow:0 8px 26px #0002;opacity:0;pointer-events:none;transition:.2s;z-index:10;white-space:nowrap;font-size:13px}#toast.show{opacity:1}.a-row{border-bottom:1px solid #edf1ef;display:grid;grid-template-columns:minmax(0,1fr) auto 80px;align-items:center;gap:8px;padding:12px 0}.a-row:last-child{border:0}.a-row b{font-size:14px}.a-row small{font-size:11px;display:block;color:var(--muted);margin-top:3px}.stepper{display:flex;gap:4px;align-items:center}.stepper button{border:1px solid #ceded8;background:#f2f9f6;color:#126e62;border-radius:8px;font-size:19px;font-weight:800;width:39px;min-height:43px}.stepper input{width:50px;min-height:43px;text-align:center;border-radius:8px;border:1px solid #bcd3ca;font-size:18px;font-weight:750;appearance:textfield}.a-points{font-size:16px;font-weight:800;text-align:right}.a-points small{display:block;font-size:11px;color:var(--muted);font-weight:400}.mark-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}.mark-grid button{border:1px solid #d2e1db;background:#f7faf8;border-radius:9px;min-height:54px;font-weight:800;color:#3a6257}.mark-grid button[aria-pressed=true]{background:#d1f1e5;border:2px solid var(--green);color:#07584e}.mark-grid small{display:block;color:var(--muted);font-size:10px;margin-top:2px}.methods{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.method{padding:11px;border:1px solid #cbded5;border-radius:10px;background:#fff;color:#385d50;font-weight:750}.method[aria-pressed=true]{background:#daf0e6;border:2px solid var(--green);padding:10px;color:#07584e}
+
+/* Weakness review & backup */
+.weak-intro{margin:0 0 14px;font-size:13px;line-height:1.8;color:var(--muted)}
+.review-grid{display:grid;grid-template-columns:1fr;gap:16px;margin:17px 0}
+.review-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.review-tag{border-radius:8px;background:#edf5f1;color:#14594d;font-size:12px;padding:5px 9px;font-weight:750}
+.review-category{border:1px solid #d8e5dd;background:#fafcfb;border-radius:12px;padding:12px;margin-top:11px}
+.review-category-title{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}
+.review-category-title b{font-size:15px}.review-category-title span{font-size:12px;color:#7b5042;font-weight:750}
+.review-tip{color:#596c65;font-size:12px;line-height:1.65;margin:5px 0 10px}
+.review-entry{border-top:1px solid #e0e9e4;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;flex-wrap:wrap}
+.review-entry:last-child{padding-bottom:1px}.review-entry .review-num{font-size:13px;font-weight:750}.review-entry small{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+.review-entry select{background:white;border:1px solid #bacfc5;border-radius:9px;color:#215e50;min-height:43px;padding:9px;max-width:100%;font-size:13px}
+.review-empty{border:1px dashed #cfded5;border-radius:10px;background:#fafcfb;padding:12px 14px;font-size:13px;color:#5b756a;line-height:1.65}
+.backup-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.backup-actions .button{flex:1;min-width:150px}
+@media(min-width:830px){.review-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:550px){.review-entry{align-items:flex-start}.review-entry select{width:100%}.backup-actions .button{flex-basis:100%}}
+@media print{.review-entry select,.backup-actions{display:none!important}}
+
 @media(min-width:830px){.answer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.summary-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}.summary-grid>.card{height:100%}.results-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:550px){.head .head-right{display:none}.switch button{padding:10px 2px}.subjects{grid-template-columns:repeat(2,minmax(0,1fr))}.choices{gap:3px}.choices button{min-height:41px;font-size:16px}.answer-item{padding:12px 10px}.results-grid{gap:9px}.result{padding:14px}.a-row{grid-template-columns:minmax(0,1fr) auto 50px;gap:5px}.stepper button{width:33px;min-height:40px}.stepper input{width:39px;min-height:40px}.a-points{font-size:14px}.mark-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.topnav button{padding:12px 13px}}
 @media print{.switch,.topnav,.subjects,.actions,.erase,#toast,.notice{display:none!important}.app{max-width:none;padding:6px}.card,.result{box-shadow:none;break-inside:avoid}.summary-head{print-color-adjust:exact;-webkit-print-color-adjust:exact}.answer-grid{grid-template-columns:1fr 1fr}.answer-item{break-inside:avoid}}
+
+/* Specific skill-level review */
+.review-detail{margin:8px 0 3px;border-left:3px solid #9dcabb;padding:7px 11px;background:#f3f9f6;border-radius:0 9px 9px 0;max-width:100%}
+.review-detail-title{font-size:13px;font-weight:800;color:#164e43;line-height:1.5}
+.review-detail-text{font-size:12px;color:#51675e;line-height:1.6;margin-top:4px}
+.review-controls{display:grid;grid-template-columns:minmax(145px,1fr) minmax(210px,1.5fr);gap:9px;margin-top:10px;max-width:100%}
+.review-controls label{display:block;font-weight:700;font-size:11px;color:#5e7169;line-height:1.6}
+.review-controls select,.review-controls input{display:block;width:100%;margin-top:3px;border:1px solid #b9d2c8;border-radius:8px;background:white;color:#26473e;min-height:43px;padding:8px;font:inherit;font-size:13px}
+.review-entry{display:block}
+.review-entry .review-row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.review-entry .review-num{line-height:1.5}
+.review-entry select.cat-select{max-width:210px}
+.review-guidance{font-size:12px;line-height:1.7;color:#667b72;margin:10px 0}
+@media(max-width:650px){.review-controls{grid-template-columns:1fr}.review-entry select.cat-select{max-width:none;width:100%}}
 </style></head><body><main class="app">
 <header class="head"><div><small>FAMILY SCORING</small><h1>過去問 解答・採点ツール</h1></div><div class="head-right">iPhone / iPad / PC 対応<br>入力はこの端末に保存</div></header>
 <div class="switch" role="tablist" aria-label="試験の切り替え"><button id="exam-a" type="button" role="tab" aria-selected="true">2025年度 A日程<span>3教科・仮採点</span></button><button id="exam-ct" type="button" role="tab" aria-selected="false">2024年度 共通テスト<span>令和6年度・本試験</span></button></div>
@@ -16,11 +49,21 @@ const COMMON={"ct_japanese":{"label":"国語","full":200,"keys":[2,3,2,2,3,5,1,5
 const A_EN=[{name:'Ⅰ 会話文空所補充',num:5,pt:2,from:1,to:5},{name:'Ⅱ 会話文整序',num:5,pt:2,from:6,to:10},{name:'Ⅲ 文法・語彙',num:10,pt:2,from:11,to:20},{name:'Ⅳ 語句整序',num:10,pt:2,from:21,to:30},{name:'Ⅴ 長文空所補充',num:5,pt:4,from:31,to:35},{name:'Ⅵ 長文読解',num:5,pt:4,from:36,to:40}];
 const A_SUB=['a_english','a_japanese','a_physics'];const C_SUB=['ct_japanese','ct_physics','ct_reading','ct_listening'];const label={a_english:'英語',a_japanese:'国語（現代文）',a_physics:'物理',ct_japanese:'国語',ct_physics:'物理',ct_reading:'英語リーディング',ct_listening:'英語リスニング'};
 const storeKey='family-scoring-2024-2025-v2';const oldKey='family-2025-3subjects-v1';
+const reviewKey='family-scoring-review-categories-v1';
+const reviewNotesKey='family-scoring-review-notes-v1';
 const init={exam:'a',page:'answer',aSubject:'a_english',ctSubject:'ct_japanese',aMethod:'weighted',a_english:[0,0,0,0,0,0],a_japanese:Array(24).fill(false),a_physics:Array(32).fill(false)};
 for(const s of C_SUB)init[s]=Array(COMMON[s].keys.length).fill(null);
 let state=JSON.parse(JSON.stringify(init));
 try{const data=JSON.parse(localStorage.getItem(storeKey)||'null');if(data&&typeof data==='object'){if(['a','ct'].includes(data.exam))state.exam=data.exam;if(['answer','summary'].includes(data.page))state.page=data.page;if(A_SUB.includes(data.aSubject))state.aSubject=data.aSubject;if(C_SUB.includes(data.ctSubject))state.ctSubject=data.ctSubject;if(['weighted','equal'].includes(data.aMethod))state.aMethod=data.aMethod;for(const s of A_SUB){if(Array.isArray(data[s])&&data[s].length===state[s].length)state[s]=data[s].map((v,i)=>s==='a_english'?Math.min(A_EN[i].num,Math.max(0,Math.round(Number(v)||0))):Boolean(v))}for(const s of C_SUB){if(Array.isArray(data[s])&&data[s].length===state[s].length)state[s]=data[s].map(v=>(Number.isInteger(v)&&v>=1&&v<=9)?v:null)}}else{const old=JSON.parse(localStorage.getItem(oldKey)||'null');if(old){if(Array.isArray(old.english)&&old.english.length===6)state.a_english=old.english.map((v,i)=>Math.min(A_EN[i].num,Math.max(0,Math.round(Number(v)||0))));if(Array.isArray(old.japanese)&&old.japanese.length===24)state.a_japanese=old.japanese.map(Boolean);if(Array.isArray(old.physics)&&old.physics.length===32)state.a_physics=old.physics.map(Boolean);if(['weighted','equal'].includes(old.method))state.aMethod=old.method}}}catch(e){}
 function save(){try{localStorage.setItem(storeKey,JSON.stringify(state))}catch(e){}}
+let reviewTags={};
+try{const previous=JSON.parse(localStorage.getItem(reviewKey)||'{}');if(previous&&typeof previous==='object'&&!Array.isArray(previous))reviewTags=previous}catch(e){}
+function saveReviewTags(){try{localStorage.setItem(reviewKey,JSON.stringify(reviewTags))}catch(e){}}
+let reviewNotes={};
+try{const old=JSON.parse(localStorage.getItem(reviewNotesKey)||'{}');if(old&&typeof old==='object'&&!Array.isArray(old))reviewNotes=old}catch(e){}
+function saveReviewNotes(){try{localStorage.setItem(reviewNotesKey,JSON.stringify(reviewNotes))}catch(e){}}
+
+
 const $=id=>document.getElementById(id);const el=(tag,attrs={},text)=>{const n=document.createElement(tag);for(const [k,v] of Object.entries(attrs)){if(k==='class')n.className=v;else if(k==='dataset')Object.assign(n.dataset,v);else n.setAttribute(k,String(v))}if(text!==undefined)n.textContent=text;return n};
 const fmt=n=>Number.isInteger(n)?String(n):Number(n.toFixed(1)).toString();
 let tid;function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');clearTimeout(tid);tid=setTimeout(()=>$('toast').classList.remove('show'),2000)}
@@ -42,10 +85,203 @@ function drawCTAnswer(host,s){const d=COMMON[s];const note=el('section',{class:'
 function ctRow(sub,i){const val=state[sub][i-1];const row=el('div',{class:'answer-item'+(val!==null?' answered':'')});const top=el('div',{class:'item-top'});top.append(el('strong',{},'解答番号 '+String(i).padStart(2,'0')));const clear=el('button',{class:'erase',type:'button','aria-label':`解答番号${i}を消去`},'消去');clear.disabled=val===null;clear.addEventListener('click',()=>{state[sub][i-1]=null;row.replaceWith(ctRow(sub,i));subjectCountRefresh()});top.append(clear);const choices=el('div',{class:'choices',role:'group','aria-label':`解答番号 ${i} の選択肢`});for(let n=1;n<=9;n++){const b=el('button',{type:'button','aria-pressed':String(val===n),'aria-label':`解答番号${i}の選択肢${n}`},String(n));b.addEventListener('click',()=>{state[sub][i-1]=n;row.replaceWith(ctRow(sub,i));subjectCountRefresh()});choices.append(b)}row.append(top,choices);return row}
 function subjectCountRefresh(){const ct=commonScore(s);const info=document.querySelector('.progresspill');if(info)info.textContent=ct.answered+' / '+ct.max+' 入力済み';const bar=document.querySelector('.progressbar div');if(bar)bar.style.width=ct.answered/ct.max*100+'%';const active=document.querySelector('.subjects [aria-selected=true] small');if(active)active.textContent=ct.answered+' / '+ct.max+' 入力';save()}
 }
+
+// Each category is a revision suggestion, not a claim about the reason for a student's mistake.
+// 2024 CT: broad categories match the officially identified question ranges.
+const REVIEW_RANGES={
+ ct_japanese:[
+  [1,5,'漢字・語彙'],[6,12,'評論読解・論理'],[13,15,'語句の意味'],[16,22,'小説読解・表現'],[23,30,'古文'],[31,38,'漢文']],
+ ct_physics:[
+  [1,1,'力学'],[2,3,'熱'],[4,4,'波動'],[5,5,'電磁気'],[6,6,'原子'],
+  [7,12,'力学・熱'],[13,17,'波動'],[18,22,'電磁気']],
+ ct_reading:[
+  [1,5,'案内文・チラシ'],[6,15,'広告・レビュー比較'],[16,23,'ブログ・記事の理解'],[24,29,'複数資料・図表'],[30,38,'物語文'],[39,49,'説明文・情報整理']],
+ ct_listening:[
+  [1,4,'短い発話・英文理解'],[5,7,'短い発話・イラスト'],[8,11,'対話・イラスト'],[12,17,'短い対話・要点把握'],
+  [18,21,'出来事の順序'],[22,25,'情報整理・表の完成'],[26,26,'条件の照合'],[27,33,'講義・ワークシート'],[34,35,'複数人の対話'],[36,37,'意見の比較']]
+};
+const REVIEW_CHOICES={
+ a_japanese:['単元未指定','評論・論説','小説・文学的文章','漢字・語彙','表現・文学史','その他'],
+ a_physics:['単元未指定','力学','電磁気','波動','熱','原子','その他'],
+ ct_japanese:['漢字・語彙','評論読解・論理','語句の意味','小説読解・表現','古文','漢文','その他'],
+ ct_physics:['力学','力学・熱','電磁気','波動','熱','原子','その他'],
+ ct_reading:['案内文・チラシ','広告・レビュー比較','ブログ・記事の理解','複数資料・図表','物語文','説明文・情報整理','その他'],
+ ct_listening:['短い発話・英文理解','短い発話・イラスト','対話・イラスト','短い対話・要点把握','出来事の順序','情報整理・表の完成','条件の照合','講義・ワークシート','複数人の対話','意見の比較','その他']
+};
+const REVIEW_TIPS={
+ '漢字・語彙':'読み・表記・文脈での意味を確認しよう',
+ '評論読解・論理':'段落の役割、筆者の主張、根拠を線で結ぼう',
+ '語句の意味':'前後の文脈から意味を判断する練習をしよう',
+ '小説読解・表現':'人物の行動・心情と表現の効果を確認しよう',
+ '古文':'古語、敬語、主語と話の展開を復習しよう',
+ '漢文':'句法・語句・書き下しと内容の照合を復習しよう',
+ '力学':'力の図、運動方程式、エネルギー・運動量を復習しよう',
+ '力学・熱':'仕事・エネルギーと流体の運動を図で整理しよう',
+ '電磁気':'電場・電位・磁場・グラフの対応を確認しよう',
+ '波動':'波の重ね合わせ、定常波、光の進み方を復習しよう',
+ '熱':'気体の状態、温度、熱運動・エネルギーを復習しよう',
+ '原子':'原子核・質量欠損・半減期の基本を復習しよう',
+ '案内文・チラシ':'条件や日時を見つける速読を練習しよう',
+ '広告・レビュー比較':'複数の意見・条件の違いを表に整理しよう',
+ 'ブログ・記事の理解':'事実・推測・出来事の順序を区別しよう',
+ '複数資料・図表':'複数の文章・図表の対応関係を確認しよう',
+ '物語文':'人物関係と出来事の時系列を整理しよう',
+ '説明文・情報整理':'要旨・筆者の主張・段落の関係を確認しよう',
+ '短い発話・英文理解':'否定・依頼・時制などの重要語を聞き分けよう',
+ '短い発話・イラスト':'音声の描写とイラストの差を比較しよう',
+ '対話・イラスト':'位置・大きさ・特徴の条件を聞き取ろう',
+ '短い対話・要点把握':'話者の意図、結論、時間表現を聞き取ろう',
+ '出来事の順序':'聞こえた出来事を時系列にメモしよう',
+ '情報整理・表の完成':'数値・時間・人物などを表と照合しよう',
+ '条件の照合':'複数条件を聞き落とさずに消去法で比べよう',
+ '講義・ワークシート':'講義の構成とグラフ・メモを結びつけよう',
+ '複数人の対話':'話者ごとの意見を短い言葉で記録しよう',
+ '意見の比較':'賛成・反対の立場や理由の違いを整理しよう',
+ '単元未指定':'過去問を見て、分野をプルダウンから設定しよう'
+};
+
+// Specific descriptions of the 2024 common test question units.
+// These are short learning summaries of problem themes, not diagnoses of why a student missed them.
+// Unlisted items inherit category-level learning suggestions.
+const QUESTION_DETAILS={
+ ct_japanese:[
+  [1,5,'漢字の表記・同じ漢字を使う語','本文中の漢字を文脈に合う熟語と照合する。','漢字の音だけでなく意味と熟語例を確認する'],
+  [6,6,'音楽・芸術に関する評論：具体例','評論の具体例が主張をどう支えるかを捉える。','具体例と抽象的な主張を対応させる'],
+  [7,7,'評論：概念の広がり','音楽・芸術の概念がどう広がるかを捉える。','段落ごとに対比と結論をまとめる'],
+  [8,8,'評論：筆者の問題意識','筆者の留保や警戒を本文から読み取る。','断定の程度・逆接を確認する'],
+  [9,9,'評論：文章構成の判定','段落や説明のつながりを検証する。','前後の論理が合わない選択肢を除く'],
+  [10,12,'評論を踏まえたレポート推敲','生徒の文章を本文の論旨に沿って直す。','具体例・つながり・結論の適切さを確認する'],
+  [13,15,'小説：語句の文脈上の意味','登場人物や場面に即して語の意味を選ぶ。','辞書的意味と本文の用法を比べる'],
+  [16,16,'小説：場面と人間関係','登場人物の役割や状況を押さえる。','誰が何をしたかを時系列で整理する'],
+  [17,17,'小説：会話と人物の変化','言葉づかいの変化を人物の気持ちと結ぶ。','発言前後の状況を見比べる'],
+  [18,18,'小説：動作が表す心情','行動の変化から心理を読み解く。','動作の前後の出来事に注目する'],
+  [19,19,'小説：人物像の理解','人物の言動と他者の認識を照合する。','本文にない動機を推測で加えない'],
+  [20,20,'小説：表現の効果','情景描写や比喩の説明の適否を判断する。','表現の対象と選択肢の解釈を区別する'],
+  [21,22,'小説と別資料の比較','おばの人物像と演技論の資料を関連付ける。','本文と資料が一致する点・異なる点を分ける'],
+  [23,25,'古文：重要古語','古語の意味を文脈から選び取る。','主語と現代語訳を確認する'],
+  [26,26,'古文：敬語・助動詞','助動詞や敬語が表す意味・敬意の対象を判断する。','動作の主体と敬意の向きを整理する'],
+  [27,27,'古文：和歌・掛詞','雪と「行き」など和歌の掛詞を場面と結ぶ。','語の二重の意味と贈答した人物を確認する'],
+  [28,30,'古文：雪景色と人物の理解','月光と雪景色、登場人物の行動・心情を読み取る。','時間経過と誰の視点かを追う'],
+  [31,31,'漢文：漢詩の形式と押韻','詩の形式・韻についての知識を活用する。','句の数・文字数・押韻位置を確認する'],
+  [32,34,'漢文：語句の意味','漢文中の語義を文脈に合わせて選ぶ。','重要語句と前後のつながりを確認する'],
+  [35,35,'漢文：返り点・書き下し','漢文の訓読順と語順を確認する。','返読・否定・助字の働きを復習する'],
+  [36,36,'漢詩：楊貴妃の笑みの理由','詩句と資料を合わせて出来事を読み取る。','運ばれた物、命じた人物、目的を確認する'],
+  [37,37,'漢詩と関連資料の比較','詩に描かれた事柄と資料の記述を区別する。','資料ごとの立場・年代・範囲を照合する'],
+  [38,38,'漢詩：作品の鑑賞','表現の効果と詩全体の主題を判断する。','各句の役割を捉える']
+ ],
+ ct_physics:[
+  [1,1,'力のモーメントと剛体のつり合い','三角形の板が回転する限界を考える。','支点と重心を取り、モーメントのつり合いを立てる'],
+  [2,2,'気体分子の平均運動エネルギー','温度と粒子の平均運動エネルギーの関係を問う。','温度比例の意味と単位を確認する'],
+  [3,3,'屈折と全反射','水・ガラス・空気の境界での全反射を考える。','屈折率の大小と臨界角の条件を整理する'],
+  [4,4,'荷電粒子に働く磁気力','磁場中の粒子の運動から磁場の向きを判断する。','速度・磁場・ローレンツ力の向きを確認する'],
+  [5,6,'原子核反応と半減期','質量変化とエネルギー、放射性崩壊を扱う。','質量欠損・半減期の式と意味を再確認する'],
+  [7,7,'ペットボトルロケット：水の噴出速度','ノズルと水面の移動量・速度の関係を考える。','短時間の体積変化と連続の関係を立てる'],
+  [8,9,'ペットボトルロケット：水の質量と仕事','噴出した水の質量と圧縮空気の仕事を表す。','密度×体積、圧力×体積変化を確認する'],
+  [10,10,'ペットボトルロケット：仕事と運動エネルギー','空気がした仕事と水の運動エネルギーの関係を選ぶ。','エネルギー保存の前提を図示する'],
+  [11,12,'ペットボトルロケット：力積・運動量と打ち上げ','噴流による力やロケットの運動を扱う。','微小時間の力積と運動量変化を式にする'],
+  [13,14,'弦の共振：磁力で励起される振動','通電した弦が磁場から力を受けて共振する様子を考える。','節・腹の位置とローレンツ力を図示する'],
+  [15,17,'弦の定常波：実験データと関係式','弦の振動数・張力・線密度の実験結果を読む。','グラフの傾き、比例関係と定常波条件を確認する'],
+  [18,22,'導体紙の等電位線と電場','等電位線の測定結果から電場・電位を読み取る。','電位差・電場の向き・電気力線の関係を確認する']
+ ],
+ ct_reading:[
+  [1,2,'語学学校のイベント案内','チラシから参加条件と活動内容を探す。','必要情報だけを拾い、条件の否定や例外を見る'],
+  [3,5,'市内観光ツアー3種類の比較','異なるツアーの特徴や共通項を整理する。','複数案内文の情報を表にして比較する'],
+  [6,10,'ストラテジーゲームクラブの案内とコメント','クラブの説明とメンバーの声を照合する。','事実・意見・言及されていない内容を区別する'],
+  [11,15,'海外旅行保険のレビューとプラン比較','保険の補償や価格と評価を読み比べる。','条件表と筆者の意見を別々に整理する'],
+  [16,17,'ブログ記事：写真と返信コメント','ブログの内容から適切な写真やコメントを選ぶ。','本文の状況と写真・コメントの特徴を照合する'],
+  [18,21,'仮想フィールドトリップ：出来事の並べ替え','コメントを時間順に並べる。','時系列の手掛かりを押さえ、4欄を一括確認する'],
+  [22,23,'仮想フィールドトリップ：内容と推測','学習内容と帰り道の状況を記事から判断する。','書かれている事実と推測を区別する'],
+  [24,29,'SINフレームワークとアンケート','記事・配布資料・部室のアンケートを比較する。','複数資料で同じ条件を突き合わせる'],
+  [30,33,'マキの物語：出来事の順序','マキと友人たちに起きた出来事を整理する。','人物と時間軸を確認して4欄を一括で見直す'],
+  [34,38,'マキの物語：人物の気持ちと内容','物語の状況・行動・意図を捉える。','本文中の根拠から人物像を整理する'],
+  [39,40,'時間の認識：段落見出し','時計の時間と心理的な時間の記事を要約する。','段落の主題と要約を照合する'],
+  [41,41,'時間の認識：年齢による体感','年齢と時間感覚の変化について要点を読み取る。','比較や例外表現に注意する'],
+  [42,43,'時間の認識：概念を具体例へ適用','回想的・進行的な時間認識の例を選ぶ。','定義を理解してから新しい例へ当てはめる'],
+  [44,49,'唐辛子とワサビ：辛さの科学','記事の情報を発表スライドにまとめる。','事実・比較・資料の不一致をチェックする']
+ ],
+ ct_listening:[
+  [1,4,'短い英文の聞き取り','1回読みの短い英文から内容に合う選択肢を選ぶ。','主語・時制・否定・数量を取り落とさない'],
+  [5,7,'短い発話とイラストの対応','音声の描写に合う絵を判断する。','位置・動作・特徴の語を拾う'],
+  [8,11,'短い対話とイラストの対応','二人のやり取りから状況に合う絵を選ぶ。','最後の修正発言や条件の違いを確認する'],
+  [12,17,'短い対話の要点理解','話者の意図や結論を聞き取る。','質問で求められた情報を先に押さえる'],
+  [18,21,'遊園地での出来事の順序','遊園地の1日を時系列に並べる。','時間表現をメモし、4欄を一括で確認する'],
+  [22,25,'夏期講座の時間割','講座の説明を聞き、表の空欄を埋める。','時刻・場所・講座名を同時に追う'],
+  [26,26,'文化祭の企画選び','複数条件に合う催しを絞る。','条件を箇条書きにして消去法を使う'],
+  [27,33,'ガラスについての講義','講義を聞いてワークシートとグラフを完成する。','要点の階層化・数値とグラフの照合を行う'],
+  [34,35,'フランスへの旅行方法の対話','移動手段に関する意見・理由を聞き取る。','誰がどの案を支持したか整理する'],
+  [36,37,'新年の抱負についての4人の会話','複数人の目標と意見を比較する。','話者ごとの立場を一覧にする']
+ ]
+};
+const REVIEW_CAUSES=['未設定','知識・語彙が足りなかった','文章・条件を読み違えた','計算・処理で間違えた','時間が足りなかった','迷って選択した','単純なミス','解説を確認してから判断'];
+function problemDetail(s,ids){
+ if(s==='a_english')return {title:'大問ごとの正解数の差',what:'小問ごとの解答は記録されていません。該当大問の過去問と照合してください。',how:'間違えた小問とその原因を、下のメモに残してください。'};
+ if(s.startsWith('a_'))return {title:'問題内容の自動特定は未対応',what:'A日程の個々の問題本文が登録されていないため、分野名を手動で指定してください。',how:'過去問の解説で解法と重要知識を確認してください。'};
+ const found=(QUESTION_DETAILS[s]||[]).find(([a,b])=>ids[0]>=a&&ids[0]<=b);
+ return found?{title:found[2],what:found[3],how:found[4]}:{title:defaultCategory(s,ids),what:'この問題の本文に対応する箇所を確認してください。',how:REVIEW_TIPS[defaultCategory(s,ids)]||'問題と解説を見比べて復習してください。'};
+}
+function noteFor(s,ids){const v=reviewNotes[tagKey(s,ids)];return v&&typeof v==='object'?v:{cause:'未設定',memo:''}}
+function setNote(s,ids,patch){const key=tagKey(s,ids);reviewNotes[key]={...noteFor(s,ids),...patch};saveReviewNotes()}
+
+function defaultCategory(s,ids){
+ if(s==='a_english')return '英語';
+ if(s.startsWith('a_'))return '単元未指定';
+ const ranges=REVIEW_RANGES[s]||[];
+ return (ranges.find(([start,end])=>ids[0]>=start&&ids[0]<=end)||[0,0,'その他'])[2]
+}
+function tagKey(s,ids){return s+':'+ids.join('-')}
+function reviewCategory(s,ids){let k=tagKey(s,ids);return typeof reviewTags[k]==='string'&&REVIEW_CHOICES[s]?.includes(reviewTags[k])?reviewTags[k]:defaultCategory(s,ids)}
+function reviewedItems(s){
+ if(s==='a_english')return state.a_english.every(n=>n===0)?[]:A_EN.flatMap((d,i)=>{const missing=d.num-state.a_english[i];return missing>0?[{ids:[d.from,d.to],text:d.name,points:missing*(state.aMethod==='weighted'?d.pt:2.5),count:missing,category:d.name,manual:false}]:[]});
+ if(s.startsWith('a_')){if(!state[s].some(Boolean))return [];
+  return state[s].flatMap((v,i)=>v?[]:[{ids:[i+1],text:'解答番号 '+(i+1),points:100/state[s].length,count:1,category:reviewCategory(s,[i+1]),manual:true}]);}
+ return commonScore(s).units.flatMap(u=>u.answered&&u.points<u.possible?[{ids:u.ids,text:'解答番号 '+u.ids.join('・'),points:u.possible-u.points,count:1,category:reviewCategory(s,u.ids),manual:true}]:[]);
+}
+function categorySummaryFor(s){const grouped=new Map();for(const item of reviewedItems(s)){if(!grouped.has(item.category))grouped.set(item.category,{category:item.category,count:0,loss:0,items:[]});const group=grouped.get(item.category);group.count+=item.count;group.loss+=item.points;group.items.push(item)}return Array.from(grouped.values()).sort((a,b)=>b.loss-a.loss)}
+function weaknessPanel(host){
+ const wrapper=el('section',{class:'card'});wrapper.append(el('div',{class:'eyebrow'},'REVIEW CHECKLIST'),el('h2',{class:'title'},'教科別・間違えた分野の分析'));
+ wrapper.append(el('p',{class:'weak-intro'},state.exam==='ct'?'入力済みの不正解を「分野別」に集計しています。未入力は誤答に含めません。配点がある複数マーク問題はひとまとまりで数え、失点も表示します。分野名は復習用の目安で、必要なら変更できます。':'英語は大問別の不正解数から分類します。国語・物理は正解が未登録の番号を表示しますが、未入力と不正解を区別できません。該当問題を確認して分野を設定してください。'));
+ const grid=el('div',{class:'review-grid'});
+ const subs=state.exam==='ct'?C_SUB:A_SUB;
+ for(const s of subs){const card=el('section',{class:'result'});const h=el('div',{class:'review-head'});h.append(el('div',{class:'result-name'},label[s]));const groups=categorySummaryFor(s);const totalLoss=groups.reduce((a,g)=>a+g.loss,0);h.append(el('span',{class:'review-tag'},groups.length+' 分野 / '+fmt(totalLoss)+'点相当'));card.append(h);
+  if(((s==='a_japanese'||s==='a_physics')&&!state[s].some(Boolean))||(s==='a_english'&&state.a_english.every(n=>n===0))){card.append(el('div',{class:'review-empty'},'正解として記録された設問がまだありません。未入力と不正解が区別できないため、分析は保留しています。'));grid.append(card);continue;}
+  if(!groups.length){card.append(el('div',{class:'review-empty'},state.exam==='ct'?'入力済み解答に失点がありません。未入力の欄がある場合は、解答入力ページで続きを入力してください。':'未正解として記録された問題がありません。'));grid.append(card);continue;}
+  for(const group of groups){const c=el('div',{class:'review-category'});const head=el('div',{class:'review-category-title'});head.append(el('b',{},group.category),el('span',{},`${group.count}件 / ${fmt(group.loss)}点相当`));c.append(head);if(REVIEW_TIPS[group.category])c.append(el('p',{class:'review-tip'},'復習：'+REVIEW_TIPS[group.category]));
+   for(const item of group.items){
+    const row=el('div',{class:'review-entry'}),rr=el('div',{class:'review-row'}),left=el('div');
+    left.append(el('div',{class:'review-num'},item.text),el('small',{},s==='a_english'?`不正解 ${item.count}問・仮失点 ${fmt(item.points)}点`:state.exam==='ct'?`失点 ${fmt(item.points)}点${item.ids.length>1?'（複数欄一括採点）':''}`:`未正解または未入力・仮失点 ${fmt(item.points)}点`));rr.append(left);
+    if(item.manual){const select=el('select',{'aria-label':item.text+'の復習分野',class:'cat-select'});for(const cat of REVIEW_CHOICES[s]||[]){const op=el('option',{value:cat},cat);if(cat===item.category)op.selected=true;select.append(op)}select.addEventListener('change',()=>{reviewTags[tagKey(s,item.ids)]=select.value;saveReviewTags();draw()});rr.append(select)}
+    row.append(rr);
+    const d=problemDetail(s,item.ids),detail=el('div',{class:'review-detail'});
+    detail.append(el('div',{class:'review-detail-title'},'問題内容：'+d.title),el('div',{class:'review-detail-text'},d.what),el('div',{class:'review-detail-text'},'復習ポイント：'+d.how));row.append(detail);
+    const controls=el('div',{class:'review-controls'}),causeLabel=el('label',{},'間違えた理由（自己記録）'),cause=el('select',{'aria-label':item.text+'の間違えた理由'}),prev=noteFor(s,item.ids);
+    for(const c of REVIEW_CAUSES){const op=el('option',{value:c},c);if(c===prev.cause)op.selected=true;cause.append(op)}cause.addEventListener('change',()=>setNote(s,item.ids,{cause:cause.value}));causeLabel.append(cause);
+    const memoLabel=el('label',{},'復習メモ（任意）'),memo=el('input',{type:'text',placeholder:'例：時間を見落とした／公式を忘れた',maxlength:'300','aria-label':item.text+'の復習メモ'});memo.value=prev.memo||'';memo.addEventListener('input',()=>setNote(s,item.ids,{memo:memo.value}));memoLabel.append(memo);controls.append(causeLabel,memoLabel);row.append(controls);
+    c.append(row)
+   }card.append(c)}grid.append(card)
+ }
+ wrapper.append(grid);wrapper.append(el('p',{class:'description'},'設問内容と復習ポイントは2024年度本試験の問題分析から作った学習用の要約です。実際の間違えた理由を自動判定する機能ではないため、自分で「間違えた理由」を記録してください。特にA日程の国語・物理は未分類のため、解説を見ながら手動で分野を指定してください。'));if(state.exam==='a')wrapper.append(el('p',{class:'weak-intro'},'A日程の点数・失点は非公式の仮配点です。英語は不正解の個別番号を保存していないため大問単位で示します。'));host.append(wrapper)
+}
+function backupData(){return {format:'family-scoring-backup',version:1,createdAt:new Date().toISOString(),answers:state,reviewTags:reviewTags,reviewNotes:reviewNotes}}
+function exportBackup(){try{save();saveReviewTags();const obj=backupData(),blob=new Blob([JSON.stringify(obj,null,2)],{type:'application/json;charset=utf-8'}),u=URL.createObjectURL(blob),a=el('a',{href:u,download:'family-scoring-backup-'+obj.createdAt.slice(0,10)+'.json'});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);toast('バックアップを書き出しました')}catch(e){toast('バックアップを保存できませんでした')}}
+function validateBackup(o){if(!o||o.format!=='family-scoring-backup'||o.version!==1||!o.answers||typeof o.answers!=='object')return false;const v=o.answers;
+ if(!['a','ct'].includes(v.exam)||!['weighted','equal'].includes(v.aMethod))return false;
+ for(const s of A_SUB){if(!Array.isArray(v[s])||v[s].length!==init[s].length)return false; if(s==='a_english'&&!v[s].every((x,i)=>Number.isInteger(x)&&x>=0&&x<=A_EN[i].num))return false;if(s!=='a_english'&&!v[s].every(x=>typeof x==='boolean'))return false;}
+ for(const s of C_SUB){if(!Array.isArray(v[s])||v[s].length!==init[s].length||!v[s].every(x=>x===null||(Number.isInteger(x)&&x>=1&&x<=9)))return false;}
+ return true}
+function importBackup(file){if(!file)return;const reader=new FileReader();reader.onload=()=>{try{const obj=JSON.parse(String(reader.result));if(!validateBackup(obj))throw Error('invalid');if(!window.confirm('現在この端末に保存されている解答データを、バックアップ内容で置き換えます。続行しますか？'))return;
+  localStorage.setItem(storeKey,JSON.stringify(obj.answers));if(obj.reviewTags&&typeof obj.reviewTags==='object'&&!Array.isArray(obj.reviewTags)){const safe={};for(const [k,v] of Object.entries(obj.reviewTags)){if(typeof k==='string'&&k.length<90&&typeof v==='string'&&v.length<100)safe[k]=v}localStorage.setItem(reviewKey,JSON.stringify(safe))}if(obj.reviewNotes&&typeof obj.reviewNotes==='object'&&!Array.isArray(obj.reviewNotes)){const safeNotes={};for(const [k,v] of Object.entries(obj.reviewNotes)){if(typeof k!=='string'||k.length>=90||!v||typeof v!=='object')continue;safeNotes[k]={cause:REVIEW_CAUSES.includes(v.cause)?v.cause:'未設定',memo:typeof v.memo==='string'?v.memo.slice(0,300):''}}localStorage.setItem(reviewNotesKey,JSON.stringify(safeNotes))}window.location.reload()
+ }catch(e){toast('バックアップの形式を確認してください')}};reader.onerror=()=>toast('ファイルを読み込めませんでした');reader.readAsText(file)}
+
 function summaryPage(){const host=$('app-content'),all=allResults();const max=all.reduce((a,s)=>a+s.max,0),score=all.reduce((a,s)=>a+s.points,0);const completed=state.exam==='a'?false:all.every(s=>s.answered===s.answerMax);const hero=el('section',{class:'card summary-head'}),bar=el('div',{class:'toolbar'}),text=el('div');text.append(el('div',{class:'eyebrow',style:'color:#b8e8d9'},state.exam==='a'?'2025年度 A日程 / 参考採点':'令和6年度 共通テスト / 公式配点'),el('h2',{class:'title'},'採点・集計'));text.append(el('div',{class:'score-big'},`${fmt(score)} `));text.querySelector('.score-big').append(el('span',{},`/ ${max}点`));text.append(el('p',{class:'description'},state.exam==='ct'?(completed?'4科目すべて入力済み':'未入力は0点として暫定集計しています'):'大問別正解数等から算出した非公式の参考点です'));bar.append(text);hero.append(bar);host.append(hero);
 const cards=el('div',{class:'results-grid'});for(const item of all){const c=el('section',{class:'result'});c.append(el('div',{class:'result-name'},item.name));const points=el('div');points.append(el('strong',{},fmt(item.points)+'点'),el('small',{},` / ${item.max}点`));c.append(points);const bar=el('div',{class:'progressbar'}),fill=el('div');fill.style.width=item.points/item.max*100+'%';bar.append(fill);c.append(bar,el('div',{class:'result-bottom'},state.exam==='ct'?`${item.answered} / ${item.answerMax} 解答欄入力済み`:`${item.answered} / ${item.answerMax}問 正解として記録`));const go=el('button',{type:'button',class:'button outline',style:'margin-top:14px;width:100%'},'この科目の解答を編集');go.addEventListener('click',()=>{if(state.exam==='a')state.aSubject=item.key;else state.ctSubject=item.key;setPage('answer')});c.append(go);cards.append(c)}host.append(cards);
+weaknessPanel(host);
 if(state.exam==='ct'){const breakdown=el('div',{class:'summary-grid'});for(const s of C_SUB){const d=COMMON[s],sc=commonScore(s),c=el('section',{class:'card'});c.append(el('h3',{class:'title'},label[s]+' の詳細'));for(const [start,end,title] of d.sections){const blocks=sc.units.filter(u=>u.ids.some(i=>i>=start&&i<=end));const scored=blocks.reduce((t,u)=>t+u.points,0),maximum=blocks.reduce((t,u)=>t+u.possible,0);const row=el('div',{class:'section-score'});row.append(el('span',{},title),el('strong',{},`${scored} / ${maximum}点`));c.append(row)}const incorrect=sc.units.filter(u=>u.points<u.possible&&u.answered),blanks=sc.units.filter(u=>!u.answered);const details=el('details');const summary=el('summary',{class:'minor',style:'cursor:pointer;margin-top:12px;font-weight:750'},`不正解 ${incorrect.length}組 / 未入力 ${blanks.length}組（タップで詳細）`);details.append(summary);let wrong=el('div',{class:'miss'});for(const u of incorrect){const str=`${u.ids.join('・')}: ${u.values.join(' / ')} → ${u.keys.join(' / ')}${u.points?' ('+u.points+'点)':''}`;wrong.append(el('span',{},str))}for(const u of blanks)wrong.append(el('span',{class:'blank'},'未入力 '+u.ids.join('・')));details.append(wrong);c.append(details);breakdown.append(c)}host.append(breakdown);const links=el('section',{class:'card note-links'});links.append(el('h3',{class:'title'},'公式資料（大学入試センター）'));const p=el('div');for(const [url,name] of [['https://www.dnc.ac.jp/kyotsu/kakomondai/r6/r6_honsiken_seikai.html','本試験の正解・配点'],['https://www.dnc.ac.jp/kyotsu/kakomondai/r6/r6_honshiken_mondai.html','本試験の問題']]){const a=el('a',{href:url,target:'_blank',rel:'noopener noreferrer'},name);p.append(a)}links.append(p,el('p',{class:'description'},'複数解答の一括採点および物理の部分点も公式配点に準拠しています。解答入力はご本人のマーク番号です。'));host.append(links)}else host.append(el('section',{class:'notice'},'A日程の採点結果は公式の科目別配点に基づくものではありません。国語は現代文24欄のみを対象とし、英語は長文重視／全問均等の仮配点です。'));
-const actions=el('section',{class:'card'});actions.append(el('h3',{class:'title'},'採点結果を保存・共有'));const buttons=el('div',{class:'actions'});const copy=el('button',{class:'button outline',type:'button'},'結果をコピー');copy.addEventListener('click',()=>copyResults());const share=el('button',{class:'button',type:'button'},'結果を共有');share.addEventListener('click',()=>shareResults());const print=el('button',{class:'button outline',type:'button'},'印刷 / PDF保存');print.addEventListener('click',()=>window.print());buttons.append(copy,share,print);actions.append(buttons,el('p',{class:'description',style:'margin-top:13px'},'共有するのは採点結果のテキストです。入力した選択肢や解答履歴が自動で家族に送られることはありません。'));host.append(actions)
+const actions=el('section',{class:'card'});actions.append(el('h3',{class:'title'},'採点結果を保存・共有'));const buttons=el('div',{class:'actions'});const copy=el('button',{class:'button outline',type:'button'},'結果をコピー');copy.addEventListener('click',()=>copyResults());const share=el('button',{class:'button',type:'button'},'結果を共有');share.addEventListener('click',()=>shareResults());const print=el('button',{class:'button outline',type:'button'},'印刷 / PDF保存');print.addEventListener('click',()=>window.print());buttons.append(copy,share,print);actions.append(buttons,el('p',{class:'description',style:'margin-top:13px'},'共有するのは採点結果のテキストです。入力した選択肢や解答履歴が自動で家族に送られることはありません。'));
+ actions.append(el('h3',{class:'title',style:'margin-top:24px'},'解答データのバックアップ'));
+ actions.append(el('p',{class:'description'},'これまでの解答と分野・間違えた理由・復習メモを端末に保存できます。同じURL・同じブラウザでは自動保存されますが、ブラウザのデータ消去や別端末への変更にはバックアップをお使いください。バックアップには回答内容が含まれるため、家族以外への共有にはご注意ください。'));
+ const backupButtons=el('div',{class:'backup-actions'});const outButton=el('button',{class:'button outline',type:'button'},'バックアップを保存');outButton.addEventListener('click',exportBackup);
+ const inp=el('input',{type:'file',accept:'.json,application/json',style:'display:none'});inp.addEventListener('change',()=>{if(inp.files&&inp.files[0])importBackup(inp.files[0]);inp.value=''});
+ const inButton=el('button',{class:'button outline',type:'button'},'バックアップを復元');inButton.addEventListener('click',()=>inp.click());backupButtons.append(outButton,inButton,inp);actions.append(backupButtons);host.append(actions)
 }
 function resultsText(){let all=allResults(),max=all.reduce((a,s)=>a+s.max,0),score=all.reduce((a,s)=>a+s.points,0);return (state.exam==='a'?'2025年度 A日程 3教科 自己採点（仮）':'令和6年度（2024年度）共通テスト 本試験')+'\n'+all.map(s=>`${s.name}: ${fmt(s.points)}/${s.max}点（入力 ${s.answered}/${s.answerMax}）`).join('\n')+`\n合計: ${fmt(score)}/${max}点`+(state.exam==='a'?'\n※非公式の仮配点による点数':'\n※未入力欄は0点として集計')}
 async function copyResults(){try{if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(resultsText());else {const t=el('textarea');t.value=resultsText();t.style.position='fixed';t.style.opacity='0';document.body.append(t);t.select();if(!document.execCommand('copy'))throw Error('copy');t.remove()}toast('集計結果をコピーしました')}catch(e){toast('コピーできません。共有を試してください')}}
