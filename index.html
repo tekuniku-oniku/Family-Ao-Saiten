@@ -18,6 +18,13 @@
 .review-entry select{background:white;border:1px solid #bacfc5;border-radius:9px;color:#215e50;min-height:43px;padding:9px;max-width:100%;font-size:13px}
 .review-empty{border:1px dashed #cfded5;border-radius:10px;background:#fafcfb;padding:12px 14px;font-size:13px;color:#5b756a;line-height:1.65}
 .backup-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.backup-actions .button{flex:1;min-width:150px}
+ .a24-select,.a24-input{width:100%;min-height:46px;border:1px solid #b7cfc4;background:white;border-radius:9px;padding:9px;font:inherit;font-size:16px;color:#235148}
+.a24-controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:14px 0}
+.a24-entry{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.2fr) 85px 85px auto;gap:9px;align-items:end;padding:13px 0;border-top:1px solid var(--border)}
+.a24-entry label{font-size:12px;font-weight:700;color:var(--muted)}
+.a24-entry input,.a24-entry select{display:block;margin-top:5px}
+.a24-score{font-size:32px;font-weight:800;margin-top:9px}
+@media(max-width:720px){.a24-entry{grid-template-columns:repeat(2,minmax(0,1fr))}.a24-entry label:first-child{grid-column:1/-1}.a24-entry .a24-del{grid-column:1/-1}}
 @media(min-width:830px){.review-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:850px){.switch{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:550px){.switch{grid-template-columns:repeat(2,minmax(0,1fr))}.review-entry{align-items:flex-start}.review-entry select{width:100%}.backup-actions .button{flex-basis:100%}}
 @media print{.review-entry select,.backup-actions{display:none!important}}
@@ -40,7 +47,7 @@
 @media(max-width:650px){.review-controls{grid-template-columns:1fr}.review-entry select.cat-select{max-width:none;width:100%}}
 </style></head><body><main class="app">
 <header class="head"><div><small>FAMILY SCORING</small><h1>過去問 解答・採点ツール</h1></div><div class="head-right">iPhone / iPad / PC 対応<br>入力はこの端末に保存</div></header>
-<div class="switch" role="tablist" aria-label="試験の切り替え"><button id="exam-a" type="button" role="tab" aria-selected="true">2025年度 A日程<span>3教科・仮採点</span></button><button id="exam-ct" type="button" role="tab" aria-selected="false">2024年度 共通テスト<span>令和6年度・本試験</span></button><button id="exam-ct7" type="button" role="tab" aria-selected="false">2025年度 共通テスト<span>令和7年度・本試験</span></button><button id="exam-ct8" type="button" role="tab" aria-selected="false">2026年度 共通テスト<span>令和8年度・本試験</span></button></div>
+<div class="switch" role="tablist" aria-label="試験の切り替え"><button id="exam-a24" type="button" role="tab" aria-selected="false">2024年度 A日程<span>3教科・仮採点</span></button><button id="exam-a" type="button" role="tab" aria-selected="true">2025年度 A日程<span>3教科・仮採点</span></button><button id="exam-ct" type="button" role="tab" aria-selected="false">2024年度 共通テスト<span>令和6年度・本試験</span></button><button id="exam-ct7" type="button" role="tab" aria-selected="false">2025年度 共通テスト<span>令和7年度・本試験</span></button><button id="exam-ct8" type="button" role="tab" aria-selected="false">2026年度 共通テスト<span>令和8年度・本試験</span></button></div>
 <nav class="topnav" aria-label="ページの切り替え"><button id="nav-answer" type="button" aria-selected="true">✎ 解答入力</button><button id="nav-summary" type="button" aria-selected="false">▤ 採点・集計</button></nav>
 <section id="app-content" aria-live="polite"></section><footer class="foot">家族用・学習目的の非公式ツール。採点結果は端末ごとに保存され、ほかの端末と自動同期されません。</footer></main><div id="toast" role="status" aria-live="polite"></div><noscript>JavaScriptを有効にしてください。iPhoneのファイルプレビューではなく、Safari等のブラウザでWeb版をご利用ください。</noscript>
 <script>
@@ -56,7 +63,7 @@ const reviewNotesKey='family-scoring-review-notes-v1';
 const init={exam:'a',page:'answer',aSubject:'a_english',ctSubject:'ct_japanese',ct7Subject:'ct7_japanese',ct8Subject:'ct8_japanese',aMethod:'weighted',a_english:[0,0,0,0,0,0],a_japanese:Array(24).fill(false),a_physics:Array(32).fill(false)};
 for(const s of [...C_SUB,...N_SUB,...R8_SUB])init[s]=Array(COMMON[s].keys.length).fill(null);
 let state=JSON.parse(JSON.stringify(init));
-try{const data=JSON.parse(localStorage.getItem(storeKey)||'null');if(data&&typeof data==='object'){if(['a','ct','ct7','ct8'].includes(data.exam))state.exam=data.exam;if(['answer','summary'].includes(data.page))state.page=data.page;if(A_SUB.includes(data.aSubject))state.aSubject=data.aSubject;if(C_SUB.includes(data.ctSubject))state.ctSubject=data.ctSubject;if(N_SUB.includes(data.ct7Subject))state.ct7Subject=data.ct7Subject;if(R8_SUB.includes(data.ct8Subject))state.ct8Subject=data.ct8Subject;if(['weighted','equal'].includes(data.aMethod))state.aMethod=data.aMethod;for(const s of A_SUB){if(Array.isArray(data[s])&&data[s].length===state[s].length)state[s]=data[s].map((v,i)=>s==='a_english'?Math.min(A_EN[i].num,Math.max(0,Math.round(Number(v)||0))):Boolean(v))}for(const s of [...C_SUB,...N_SUB,...R8_SUB]){if(Array.isArray(data[s])&&data[s].length===state[s].length)state[s]=data[s].map(v=>(Number.isInteger(v)&&v>=1&&v<=9)?v:null)}}else{const old=JSON.parse(localStorage.getItem(oldKey)||'null');if(old){if(Array.isArray(old.english)&&old.english.length===6)state.a_english=old.english.map((v,i)=>Math.min(A_EN[i].num,Math.max(0,Math.round(Number(v)||0))));if(Array.isArray(old.japanese)&&old.japanese.length===24)state.a_japanese=old.japanese.map(Boolean);if(Array.isArray(old.physics)&&old.physics.length===32)state.a_physics=old.physics.map(Boolean);if(['weighted','equal'].includes(old.method))state.aMethod=old.method}}}catch(e){}
+try{const data=JSON.parse(localStorage.getItem(storeKey)||'null');if(data&&typeof data==='object'){if(['a','a24','ct','ct7','ct8'].includes(data.exam))state.exam=data.exam;if(['answer','summary'].includes(data.page))state.page=data.page;if(A_SUB.includes(data.aSubject))state.aSubject=data.aSubject;if(C_SUB.includes(data.ctSubject))state.ctSubject=data.ctSubject;if(N_SUB.includes(data.ct7Subject))state.ct7Subject=data.ct7Subject;if(R8_SUB.includes(data.ct8Subject))state.ct8Subject=data.ct8Subject;if(['weighted','equal'].includes(data.aMethod))state.aMethod=data.aMethod;for(const s of A_SUB){if(Array.isArray(data[s])&&data[s].length===state[s].length)state[s]=data[s].map((v,i)=>s==='a_english'?Math.min(A_EN[i].num,Math.max(0,Math.round(Number(v)||0))):Boolean(v))}for(const s of [...C_SUB,...N_SUB,...R8_SUB]){if(Array.isArray(data[s])&&data[s].length===state[s].length)state[s]=data[s].map(v=>(Number.isInteger(v)&&v>=1&&v<=9)?v:null)}}else{const old=JSON.parse(localStorage.getItem(oldKey)||'null');if(old){if(Array.isArray(old.english)&&old.english.length===6)state.a_english=old.english.map((v,i)=>Math.min(A_EN[i].num,Math.max(0,Math.round(Number(v)||0))));if(Array.isArray(old.japanese)&&old.japanese.length===24)state.a_japanese=old.japanese.map(Boolean);if(Array.isArray(old.physics)&&old.physics.length===32)state.a_physics=old.physics.map(Boolean);if(['weighted','equal'].includes(old.method))state.aMethod=old.method}}}catch(e){}
 function save(){try{localStorage.setItem(storeKey,JSON.stringify(state))}catch(e){}}
 let reviewTags={};
 try{const previous=JSON.parse(localStorage.getItem(reviewKey)||'{}');if(previous&&typeof previous==='object'&&!Array.isArray(previous))reviewTags=previous}catch(e){}
@@ -74,7 +81,7 @@ function commonScore(s){const d=COMMON[s];let points=0;const units=[];for(const 
 function allResults(){return state.exam==='a'?A_SUB.map(s=>({key:s,name:label[s],points:AScore(s),max:100,answered:s==='a_english'?state[s].reduce((a,b)=>a+b,0):state[s].filter(Boolean).length,answerMax:s==='a_english'?40:state[s].length})):(state.exam==='ct'?C_SUB:state.exam==='ct7'?N_SUB:R8_SUB).map(s=>{let t=commonScore(s);return {key:s,name:label[s],points:t.points,max:COMMON[s].full,answered:t.answered,answerMax:t.max}})}
 function shownSub(){return state.exam==='a'?state.aSubject:(state.exam==='ct'?state.ctSubject:state.exam==='ct7'?state.ct7Subject:state.ct8Subject)}function chooseSub(s){if(state.exam==='a')state.aSubject=s;else if(state.exam==='ct')state.ctSubject=s;else if(state.exam==='ct7')state.ct7Subject=s;else state.ct8Subject=s;draw()}
 function setPage(page){state.page=page;draw();window.scrollTo({top:0,behavior:'instant'})}function changeExam(e){state.exam=e;state.page='answer';draw()}
-function topUI(){const a=state.exam==='a';$('exam-a').setAttribute('aria-selected',String(a));$('exam-ct').setAttribute('aria-selected',String(state.exam==='ct'));$('exam-ct7').setAttribute('aria-selected',String(state.exam==='ct7'));$('exam-ct8').setAttribute('aria-selected',String(state.exam==='ct8'));$('nav-answer').setAttribute('aria-selected',String(state.page==='answer'));$('nav-summary').setAttribute('aria-selected',String(state.page==='summary'))}
+function topUI(){$('exam-a24').setAttribute('aria-selected',String(state.exam==='a24'));const a=state.exam==='a';$('exam-a').setAttribute('aria-selected',String(a));$('exam-ct').setAttribute('aria-selected',String(state.exam==='ct'));$('exam-ct7').setAttribute('aria-selected',String(state.exam==='ct7'));$('exam-ct8').setAttribute('aria-selected',String(state.exam==='ct8'));$('nav-answer').setAttribute('aria-selected',String(state.page==='answer'));$('nav-summary').setAttribute('aria-selected',String(state.page==='summary'))}
 function subjectNav(){const box=el('div',{class:'subjects'+(state.exam==='a'?' three':'')});for(const s of state.exam==='a'?A_SUB:(state.exam==='ct'?C_SUB:state.exam==='ct7'?N_SUB:R8_SUB)){const b=el('button',{type:'button','aria-selected':String(shownSub()===s)},label[s]);const count=state.exam==='a'?(s==='a_english'?state[s].reduce((a,b)=>a+b,0):state[s].filter(Boolean).length):commonScore(s).answered;const max=state.exam==='a'?(s==='a_english'?40:state[s].length):COMMON[s].keys.length;b.append(el('small',{},`${count} / ${max} 入力`));b.addEventListener('click',()=>chooseSub(s));box.append(b)}return box}
 function answerPage(){const host=$('app-content');const s=shownSub();let card=el('section',{class:'card'}),bar=el('div',{class:'toolbar'}),left=el('div');left.append(el('div',{class:'eyebrow'},state.exam==='a'?'2025年度 A日程':(state.exam==='ct'?'令和6年度（2024年度）本試験':state.exam==='ct7'?'令和7年度（2025年度）本試験':'令和8年度（2026年度）本試験')),el('h2',{class:'title'},'解答入力'),el('p',{class:'description'},'科目を選んで解答を入力してください。正解や点数は「採点・集計」ページで確認できます。'));bar.append(left);card.append(bar,subjectNav());let info=el('div',{class:'toolbar'});const filled=state.exam==='a'?(s==='a_english'?state[s].reduce((a,b)=>a+b,0):state[s].filter(Boolean).length):commonScore(s).answered,max=state.exam==='a'?(s==='a_english'?40:state[s].length):COMMON[s].keys.length;info.append(el('div',{class:'progresspill'},`${filled} / ${max} ${state.exam==='a'?'正解として入力':'入力済み'}`));const reset=el('button',{class:'button outline',type:'button'},'この科目をリセット');reset.addEventListener('click',()=>{if(!confirm(label[s]+'の入力を消去しますか？'))return;state[s]=state.exam==='a'?(s==='a_english'?A_EN.map(()=>0):state[s].map(()=>false)):state[s].map(()=>null);draw()});info.append(reset);card.append(info);let progress=el('div',{class:'progressbar'});let fill=el('div');fill.style.width=(filled/max*100)+'%';progress.append(fill);card.append(progress);host.append(card);
 if(state.exam==='a')drawAAnswer(host,s);else drawCTAnswer(host,s);
@@ -271,15 +278,15 @@ function weaknessPanel(host){
  }
  wrapper.append(grid);wrapper.append(el('p',{class:'description'},'設問内容と復習ポイントは、選択した年度の本試験を対象にした学習用の要約です。実際の間違えた理由を自動判定する機能ではないため、自分で「間違えた理由」を記録してください。特にA日程の国語・物理は未分類のため、解説を見ながら手動で分野を指定してください。'));if(state.exam==='a')wrapper.append(el('p',{class:'weak-intro'},'A日程の点数・失点は非公式の仮配点です。英語は不正解の個別番号を保存していないため大問単位で示します。'));host.append(wrapper)
 }
-function backupData(){return {format:'family-scoring-backup',version:1,createdAt:new Date().toISOString(),answers:state,reviewTags:reviewTags,reviewNotes:reviewNotes}}
+function backupData(){return {format:'family-scoring-backup',version:1,createdAt:new Date().toISOString(),answers:state,reviewTags:reviewTags,reviewNotes:reviewNotes,a24:a24Data}}
 function exportBackup(){try{save();saveReviewTags();const obj=backupData(),blob=new Blob([JSON.stringify(obj,null,2)],{type:'application/json;charset=utf-8'}),u=URL.createObjectURL(blob),a=el('a',{href:u,download:'family-scoring-backup-'+obj.createdAt.slice(0,10)+'.json'});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);toast('バックアップを書き出しました')}catch(e){toast('バックアップを保存できませんでした')}}
 function validateBackup(o){if(!o||o.format!=='family-scoring-backup'||o.version!==1||!o.answers||typeof o.answers!=='object')return false;const v=o.answers;
- if(!['a','ct','ct7','ct8'].includes(v.exam)||!['weighted','equal'].includes(v.aMethod))return false;
+ if(!['a','a24','ct','ct7','ct8'].includes(v.exam)||!['weighted','equal'].includes(v.aMethod))return false;
  for(const s of A_SUB){if(!Array.isArray(v[s])||v[s].length!==init[s].length)return false; if(s==='a_english'&&!v[s].every((x,i)=>Number.isInteger(x)&&x>=0&&x<=A_EN[i].num))return false;if(s!=='a_english'&&!v[s].every(x=>typeof x==='boolean'))return false;}
  for(const s of [...C_SUB,...N_SUB,...R8_SUB]){if((s.startsWith('ct7_')||s.startsWith('ct8_'))&&v[s]===undefined)continue;if(!Array.isArray(v[s])||v[s].length!==init[s].length||!v[s].every(x=>x===null||(Number.isInteger(x)&&x>=1&&x<=9)))return false;}
  return true}
 function importBackup(file){if(!file)return;const reader=new FileReader();reader.onload=()=>{try{const obj=JSON.parse(String(reader.result));if(!validateBackup(obj))throw Error('invalid');if(!window.confirm('現在この端末に保存されている解答データを、バックアップ内容で置き換えます。続行しますか？'))return;
-  localStorage.setItem(storeKey,JSON.stringify(obj.answers));if(obj.reviewTags&&typeof obj.reviewTags==='object'&&!Array.isArray(obj.reviewTags)){const safe={};for(const [k,v] of Object.entries(obj.reviewTags)){if(typeof k==='string'&&k.length<90&&typeof v==='string'&&v.length<100)safe[k]=v}localStorage.setItem(reviewKey,JSON.stringify(safe))}if(obj.reviewNotes&&typeof obj.reviewNotes==='object'&&!Array.isArray(obj.reviewNotes)){const safeNotes={};for(const [k,v] of Object.entries(obj.reviewNotes)){if(typeof k!=='string'||k.length>=90||!v||typeof v!=='object')continue;safeNotes[k]={cause:REVIEW_CAUSES.includes(v.cause)?v.cause:'未設定',memo:typeof v.memo==='string'?v.memo.slice(0,300):''}}localStorage.setItem(reviewNotesKey,JSON.stringify(safeNotes))}window.location.reload()
+  localStorage.setItem(storeKey,JSON.stringify(obj.answers));if(obj.a24&&typeof obj.a24==='object'&&obj.a24.runs){localStorage.setItem(a24Key,JSON.stringify(obj.a24))}if(obj.reviewTags&&typeof obj.reviewTags==='object'&&!Array.isArray(obj.reviewTags)){const safe={};for(const [k,v] of Object.entries(obj.reviewTags)){if(typeof k==='string'&&k.length<90&&typeof v==='string'&&v.length<100)safe[k]=v}localStorage.setItem(reviewKey,JSON.stringify(safe))}if(obj.reviewNotes&&typeof obj.reviewNotes==='object'&&!Array.isArray(obj.reviewNotes)){const safeNotes={};for(const [k,v] of Object.entries(obj.reviewNotes)){if(typeof k!=='string'||k.length>=90||!v||typeof v!=='object')continue;safeNotes[k]={cause:REVIEW_CAUSES.includes(v.cause)?v.cause:'未設定',memo:typeof v.memo==='string'?v.memo.slice(0,300):''}}localStorage.setItem(reviewNotesKey,JSON.stringify(safeNotes))}window.location.reload()
  }catch(e){toast('バックアップの形式を確認してください')}};reader.onerror=()=>toast('ファイルを読み込めませんでした');reader.readAsText(file)}
 
 function summaryPage(){const host=$('app-content'),all=allResults();const max=all.reduce((a,s)=>a+s.max,0),score=all.reduce((a,s)=>a+s.points,0);const completed=state.exam==='a'?false:all.every(s=>s.answered===s.answerMax);const hero=el('section',{class:'card summary-head'}),bar=el('div',{class:'toolbar'}),text=el('div');text.append(el('div',{class:'eyebrow',style:'color:#b8e8d9'},state.exam==='a'?'2025年度 A日程 / 参考採点':(state.exam==='ct'?'令和6年度 共通テスト / 公式配点':state.exam==='ct7'?'令和7年度 共通テスト / 公式配点':'令和8年度 共通テスト / 公式配点')),el('h2',{class:'title'},'採点・集計'));text.append(el('div',{class:'score-big'},`${fmt(score)} `));text.querySelector('.score-big').append(el('span',{},`/ ${max}点`));text.append(el('p',{class:'description'},state.exam!=='a'?(completed?'4科目すべて入力済み':'未入力は0点として暫定集計しています'):'大問別正解数等から算出した非公式の参考点です'));bar.append(text);hero.append(bar);host.append(hero);
@@ -296,8 +303,122 @@ const actions=el('section',{class:'card'});actions.append(el('h3',{class:'title'
 function resultsText(){let all=allResults(),max=all.reduce((a,s)=>a+s.max,0),score=all.reduce((a,s)=>a+s.points,0);return (state.exam==='a'?'2025年度 A日程 3教科 自己採点（仮）':(state.exam==='ct'?'令和6年度（2024年度）共通テスト 本試験':state.exam==='ct7'?'令和7年度（2025年度）共通テスト 本試験':'令和8年度（2026年度）共通テスト 本試験'))+'\n'+all.map(s=>`${s.name}: ${fmt(s.points)}/${s.max}点（入力 ${s.answered}/${s.answerMax}）`).join('\n')+`\n合計: ${fmt(score)}/${max}点`+(state.exam==='a'?'\n※非公式の仮配点による点数':'\n※未入力欄は0点として集計')}
 async function copyResults(){try{if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(resultsText());else {const t=el('textarea');t.value=resultsText();t.style.position='fixed';t.style.opacity='0';document.body.append(t);t.select();if(!document.execCommand('copy'))throw Error('copy');t.remove()}toast('集計結果をコピーしました')}catch(e){toast('コピーできません。共有を試してください')}}
 async function shareResults(){if(navigator.share)try{await navigator.share({title:'過去問 採点結果',text:resultsText()});return}catch(e){if(e.name==='AbortError')return}copyResults()}
-$('exam-a').addEventListener('click',()=>changeExam('a'));$('exam-ct').addEventListener('click',()=>changeExam('ct'));$('exam-ct7').addEventListener('click',()=>changeExam('ct7'));$('exam-ct8').addEventListener('click',()=>changeExam('ct8'));$('nav-answer').addEventListener('click',()=>setPage('answer'));$('nav-summary').addEventListener('click',()=>setPage('summary'));
-function draw(){topUI();$('app-content').replaceChildren();if(state.page==='answer')answerPage();else summaryPage();save()}
+$('exam-a24').addEventListener('click',()=>changeExam('a24'));$('exam-a').addEventListener('click',()=>changeExam('a'));$('exam-ct').addEventListener('click',()=>changeExam('ct'));$('exam-ct7').addEventListener('click',()=>changeExam('ct7'));$('exam-ct8').addEventListener('click',()=>changeExam('ct8'));$('nav-answer').addEventListener('click',()=>setPage('answer'));$('nav-summary').addEventListener('click',()=>setPage('summary'));
+
+const a24Key='family-a24-2024-v1';
+const a24Subjects=['english','japanese','physics'];
+const a24Names={english:'英語',japanese:'国語（現代文）',physics:'物理'};
+const a24Cats={english:['未分類','会話表現','語彙・文法','整序問題','長文読解','その他'],japanese:['未分類','評論','小説','漢字・語彙','表現・文学史','その他'],physics:['未分類','力学','熱','波動','電磁気','原子','その他']};
+const a24Causes=['未設定','知識不足','読み違い','計算ミス','時間不足','ケアレスミス','その他'];
+const a24Fresh=(sub)=>Array.from({length:sub==='english'?6:sub==='japanese'?3:4},(_,i)=>({id:'r'+i,title:'大問 '+(i+1),cat:'未分類',total:0,correct:0,cause:'未設定',memo:''}));
+const a24FreshRun=()=>Object.fromEntries(a24Subjects.map(x=>[x,a24Fresh(x)]));
+let a24Data={day:'8',subject:'english',runs:{'7':a24FreshRun(),'8':a24FreshRun(),'9':a24FreshRun()}};
+try{
+ const prev=JSON.parse(localStorage.getItem(a24Key)||'null');
+ if(prev&&prev.runs){
+  if(['7','8','9'].includes(String(prev.day)))a24Data.day=String(prev.day);
+  if(a24Subjects.includes(prev.subject))a24Data.subject=prev.subject;
+  for(const day of ['7','8','9'])for(const sub of a24Subjects){
+   const list=prev.runs[day]&&prev.runs[day][sub];
+   if(!Array.isArray(list)||list.length>40)continue;
+   const clean=list.filter(r=>r&&typeof r==='object').map((r,i)=>{
+    const total=Math.min(300,Math.max(0,Math.floor(Number(r.total)||0)));
+    const correct=Math.max(0,Math.min(total,Math.floor(Number(r.correct)||0)));
+    return {id:String(r.id||('r'+i)).slice(0,40),title:String(r.title||'大問').slice(0,100),cat:a24Cats[sub].includes(r.cat)?r.cat:'未分類',total,correct,cause:a24Causes.includes(r.cause)?r.cause:'未設定',memo:String(r.memo||'').slice(0,300)};
+   });
+   if(clean.length)a24Data.runs[day][sub]=clean;
+  }
+ }
+}catch(e){}
+function a24Save(){try{localStorage.setItem(a24Key,JSON.stringify(a24Data))}catch(e){}}
+function a24Rows(sub){return a24Data.runs[a24Data.day][sub]}
+function a24Stats(sub){
+ const rows=a24Rows(sub),active=rows.filter(r=>r.total>0);
+ const correct=active.reduce((a,r)=>a+r.correct,0),total=active.reduce((a,r)=>a+r.total,0);
+ return {correct,total,points:total?correct*100/total:0,groups:active.length,allGroups:rows.length};
+}
+function a24NumberInput(label,value,change){
+ const wrapper=el('label',{},label),inp=el('input',{type:'number',min:'0',max:'300',inputmode:'numeric',class:'a24-input'});
+ inp.value=value===0?'':String(value);inp.placeholder='0';inp.addEventListener('change',()=>change(Math.max(0,Math.min(300,Math.floor(Number(inp.value)||0)))));wrapper.append(inp);return wrapper;
+}
+function a24Page(){
+ const host=$('app-content'),sub=a24Data.subject,stat=a24Stats(sub);
+ const header=el('section',{class:'card'}),heading=el('div');
+ heading.append(el('div',{class:'eyebrow'},'2024年度 一般入試 A日程'),el('h2',{class:'title'},state.page==='answer'?'解答入力（参考採点）':'採点・集計（参考採点）'));
+ header.append(heading);
+ const dateBar=el('div',{class:'a24-controls'}),dayLabel=el('label',{},'試験日 '),day=el('select',{class:'a24-select','aria-label':'2024年の試験日'});
+ for(const n of ['7','8','9']){const opt=el('option',{value:n},'2月'+n+'日');if(n===a24Data.day)opt.selected=true;day.append(opt)}
+ day.addEventListener('change',()=>{a24Data.day=day.value;a24Save();draw()});dayLabel.append(day);dateBar.append(dayLabel);
+ header.append(dateBar,el('p',{class:'description'},'大学の公式解答・設問別配点は非公表です。大問別の問題数と正解数から均等配点で試算します。試験日ごとに独立して保存します。'));
+ if(a24Data.day==='9')header.append(el('p',{class:'notice'},'2月9日の英語・大問Ⅳ「英文D」は大学発表で全員正解扱い。採点時に正解数へ反映してください。'));
+ host.append(header);
+ const subjects=el('div',{class:'subjects three'});
+ for(const k of a24Subjects){const b=el('button',{type:'button','aria-selected':String(k===sub)},a24Names[k]);const ss=a24Stats(k);b.append(el('small',{},ss.groups+' / '+ss.allGroups+' 大問入力'));b.addEventListener('click',()=>{a24Data.subject=k;a24Save();draw()});subjects.append(b)}
+ const switchCard=el('section',{class:'card'});switchCard.append(subjects);host.append(switchCard);
+ if(state.page==='answer'){
+  const panel=el('section',{class:'card'});
+  panel.append(el('h3',{class:'title'},a24Names[sub]+'：大問別の正解数'),el('p',{class:'description'},'問題冊子とご自身の答え合わせを使い、問題数と正解数を入力してください。0問は未入力扱いです。'));
+  const rows=a24Rows(sub);
+  for(const [i,r] of rows.entries()){
+   const entry=el('div',{class:'a24-entry'}),nameLabel=el('label',{},'大問名・問題内容'),name=el('input',{type:'text',maxlength:'100',class:'a24-input',placeholder:'例：第1問 長文読解'});
+   name.value=r.title;name.addEventListener('input',()=>{r.title=name.value;a24Save()});nameLabel.append(name);
+   const catLabel=el('label',{},'分野'),cat=el('select',{class:'a24-select'});
+   for(const c of a24Cats[sub]){const op=el('option',{value:c},c);if(c===r.cat)op.selected=true;cat.append(op)}
+   cat.addEventListener('change',()=>{r.cat=cat.value;a24Save()});catLabel.append(cat);
+   const tot=a24NumberInput('問題数',r.total,v=>{r.total=v;r.correct=Math.min(r.correct,v);a24Save();draw()});
+   const corr=a24NumberInput('正解数',r.correct,v=>{r.correct=Math.min(v,r.total);a24Save();draw()});
+   const del=el('button',{type:'button',class:'button outline a24-del'},'削除');
+   del.addEventListener('click',()=>{if(confirm('この大問を削除しますか？')){rows.splice(i,1);a24Save();draw()}});
+   entry.append(nameLabel,catLabel,tot,corr,del);panel.append(entry);
+  }
+  const add=el('button',{type:'button',class:'button outline'},'＋ 大問を追加');
+  add.addEventListener('click',()=>{if(rows.length>=40){toast('40大問まで登録できます');return}rows.push({id:'n'+Date.now(),title:'大問 '+(rows.length+1),cat:'未分類',total:0,correct:0,cause:'未設定',memo:''});a24Save();draw()});
+  panel.append(add);host.append(panel);
+  const next=el('button',{type:'button',class:'button'},'採点・集計を見る');next.addEventListener('click',()=>setPage('summary'));host.append(next);
+ }else{
+  const stats=a24Subjects.map(k=>({key:k,name:a24Names[k],...a24Stats(k)}));
+  const score=stats.reduce((a,v)=>a+v.points,0);
+  const top=el('section',{class:'card summary-head'});
+  top.append(el('div',{class:'eyebrow',style:'color:#b8e8d9'},'2024年度 A日程 2月'+a24Data.day+'日'),el('div',{class:'score-big'},fmt(score)+' / 300点'),el('p',{class:'description'},'学習用の参考点。公式配点・偏差値換算とは異なります。'));
+  host.append(top);
+  const cards=el('div',{class:'results-grid'});
+  for(const ss of stats){
+   const c=el('section',{class:'result'});c.append(el('div',{class:'result-name'},ss.name),el('div',{class:'a24-score'},fmt(ss.points)+' / 100点'),el('p',{class:'description'},ss.correct+' / '+ss.total+'問正解・'+ss.groups+' / '+ss.allGroups+'大問入力'));
+   const b=el('button',{class:'button outline',type:'button'},'解答を修正');
+   b.addEventListener('click',()=>{a24Data.subject=ss.key;setPage('answer')});c.append(b);cards.append(c);
+  }
+  host.append(cards);
+  const review=el('section',{class:'card'});review.append(el('h2',{class:'title'},'間違えた分野・復習メモ'));
+  review.append(el('p',{class:'description'},'各大問の誤答数から、苦手なカテゴリを確認できます。設問単位の自動分析ではありません。'));
+  for(const ss of stats){
+   const rows=a24Rows(ss.key).filter(r=>r.total>0&&r.correct<r.total);
+   review.append(el('h3',{class:'grouphead'},ss.name+'：'+rows.length+'大問で失点'));
+   if(!rows.length){review.append(el('p',{class:'description'},'入力済みの大問に失点はありません。'));continue}
+   for(const r of rows){
+    const item=el('div',{class:'review-entry'}),loss=ss.total?100*(r.total-r.correct)/ss.total:0;
+    item.append(el('b',{},r.title+' ／ '+r.cat),el('p',{class:'description'},'不正解 '+(r.total-r.correct)+'問 ／ 仮失点 '+fmt(loss)+'点相当'));
+    const form=el('div',{class:'review-controls'}),causeL=el('label',{},'間違えた理由'),cause=el('select',{class:'a24-select'});
+    for(const t of a24Causes){const op=el('option',{value:t},t);if(r.cause===t)op.selected=true;cause.append(op)}
+    cause.addEventListener('change',()=>{r.cause=cause.value;a24Save()});causeL.append(cause);
+    const noteL=el('label',{},'復習メモ'),note=el('input',{type:'text',class:'a24-input',maxlength:'300',placeholder:'必要な解法・復習内容'});
+    note.value=r.memo;note.addEventListener('input',()=>{r.memo=note.value;a24Save()});noteL.append(note);
+    form.append(causeL,noteL);item.append(form);review.append(item);
+   }
+  }
+  host.append(review);
+  const actions=el('section',{class:'card'});actions.append(el('h3',{class:'title'},'結果の保存・バックアップ'));
+  const backup=el('button',{type:'button',class:'button outline'},'すべての採点データをバックアップ');
+  backup.addEventListener('click',exportBackup);
+  const restoreFile=el('input',{type:'file',accept:'.json,application/json',style:'display:none'});
+  restoreFile.addEventListener('change',()=>{if(restoreFile.files&&restoreFile.files[0])importBackup(restoreFile.files[0])});
+  const restore=el('button',{type:'button',class:'button outline'},'バックアップを復元');restore.addEventListener('click',()=>restoreFile.click());
+  const copy=el('button',{type:'button',class:'button'},'結果をコピー');
+  copy.addEventListener('click',()=>{const t='2024年度 A日程 2月'+a24Data.day+'日\n'+stats.map(x=>x.name+' '+fmt(x.points)+'/100点').join('\n')+'\n合計 '+fmt(score)+'/300点（参考点）';navigator.clipboard?.writeText(t).then(()=>toast('コピーしました')).catch(()=>toast('コピーできませんでした'))});
+  const buttons=el('div',{class:'actions'});buttons.append(backup,restore,copy,restoreFile);actions.append(buttons);host.append(actions);
+ }
+}
+
+function draw(){topUI();$('app-content').replaceChildren();if(state.exam==='a24')a24Page();else if(state.page==='answer')answerPage();else summaryPage();save()}
 draw();
 })();
 </script></body></html>
